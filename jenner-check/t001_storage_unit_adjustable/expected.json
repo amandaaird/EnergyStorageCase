@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-14T20:20:00Z",
+  "_captured_run_id": "r_9ec021d771e54329930f1304fb20706b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 24 observations read from the data set WORK.ENERGY_DATA.",
+    "NOTE: Optimal.",
+    "NOTE: Objective = 238.8152127.",
+    "NOTE: The data set WORK.ENERGY_STORAGE_SOLN has 24 observations and 7 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
