@@ -1,0 +1,79 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data energy_data;
+5            input hour cost_per_kWh kWh;
+6            datalines;
+31         ;
+32         run;
+
+NOTE: The data set WORK.ENERGY_DATA has 24 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         proc optmodel;
+35
+36         set hours;
+37
+38         num cost_per_kWh {hours};
+39         num required_energy {hours};
+40         num storage_units = 1;
+41
+42         read data energy_data into hours = [hour] cost_per_kWh = cost_per_kWh required_energy = kWh;
+43
+44         var energy_purchased_for_use{hours} >=0;
+45         var energy_purchased_for_storage{hours} >=0;
+46         var used_from_storage{hours}>=0;
+47         var in_storage{hours} >= 0;
+48         var peak_charge >= 0;
+49
+50         impvar total_energy_purchased{i in hours} = energy_purchased_for_use[i] + energy_purchased_for_storage[i];
+51
+52         con energy_inv{i in hours}: in_storage[i] = (if i = 1 then in_storage[24]
+53         															+ (0.9*energy_purchased_for_storage[24])
+54         															- used_from_storage[24]
+55         													  else in_storage[i-1]
+56         															+ (0.9*energy_purchased_for_storage[i-1])
+57         															- used_from_storage[i-1]);
+58         con hourly_storage_limit{i in hours}: energy_purchased_for_storage[i] <= 12 * storage_units;
+59         con total_storage_limit{i in hours}: in_storage[i] <= 80 * storage_units;
+60         con storage_overdraw {i in hours}: used_from_storage[i] <= in_storage[i];
+61         con max_SE_used{i in hours}: used_from_storage[i] <= 20 * storage_units;
+62         con SE_used_demand_percentage{i in hours}: used_from_storage[i] <= 0.17*required_energy[i];
+63         con peak_charge_cost{i in hours}: total_energy_purchased[i] <= peak_charge;
+64
+65         con meet_demand{i in hours} : energy_purchased_for_use[i] + used_from_storage[i] >= required_energy[i];
+66
+67         min total_cost = sum{i in hours} cost_per_kWh[i]*total_energy_purchased[i] + 0.3*peak_charge;
+68
+69         solve with lp;
+70
+71         print total_cost;
+72         print energy_purchased_for_use energy_purchased_for_storage used_from_storage in_storage;
+73
+74         print peak_charge;
+75
+76         create data energy_storage_soln from
+77         		    [hours] cost_per_kWh required_energy energy_purchased_for_use energy_purchased_for_storage used_from_storage in_storage;
+NOTE: There were 24 observations read from the data set WORK.ENERGY_DATA.
+NOTE: The problem has 97 variables (0 free, 0 fixed).
+NOTE: The problem has 192 linear constraints (144 LE, 24 EQ, 24 GE, 0 range).
+NOTE: The problem has 360 linear constraint coefficients.
+NOTE: The problem has 0 nonlinear constraints (0 LE, 0 EQ, 0 GE, 0 range).
+NOTE: The LP solver is called.
+                           Objective
+      Phase Iteration        Value         Time
+       D 2          1    2.161506E+02         0
+       D 2         37    2.388152E+02         0
+NOTE: Optimal.
+NOTE: Objective = 238.8152127.
+NOTE: The data set WORK.ENERGY_STORAGE_SOLN has 24 observations and 7 variables.
+NOTE: PROCEDURE OPTMODEL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.01 seconds
+      
+

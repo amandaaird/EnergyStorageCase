@@ -1,0 +1,81 @@
+                                                   The Jenner System               20:17 Monday, December 14, 2026     1
+
+
+                                                 The OPTMODEL Procedure
+
+
+                                                    Problem Summary
+
+                                         Objective Sense          Minimization
+                                         Objective Function         total_cost
+                                         Objective Type                 Linear
+
+                                         Number of Variables                97
+                                         Bounded Above                       0
+                                         Bounded Below                      97
+                                         Bounded Below and Above             0
+                                         Free                                0
+                                         Fixed                               0
+
+                                         Number of Constraints             192
+                                         Linear LE (<=)                    144
+                                         Linear EQ (=)                      24
+                                         Linear GE (>=)                     24
+                                         Linear Range                        0
+
+                                         Constraint Coefficients           360
+
+
+                                                    Solution Summary
+
+                                           Solver                          LP
+                                           Algorithm             Dual Simplex
+                                           Objective Function      total_cost
+                                           Solution Status            Optimal
+                                           Objective Value        238.8152127
+
+                                           Primal Infeasibility             0
+                                           Dual Infeasibility               0
+                                           Bound Infeasibility              0
+
+                                           Iterations                      37
+                                           Solution Time                 0.02
+
+
+                                                       total_cost
+
+                                                           238.82
+
+
+               [1]  energy_purchased_for_use  energy_purchased_for_storage  used_from_storage  in_storage
+
+                 1                     52.80                       12.0000              0.000       4.400
+                 2                     52.80                       12.0000              0.000      15.200
+                 3                     52.80                       12.0000              0.000      26.000
+                 4                     52.80                       12.0000              0.000      36.800
+                 5                     52.80                       12.0000              0.000      47.600
+                 6                     80.00                       12.0000              0.000      58.400
+                 7                     80.00                       12.0000              0.000      69.200
+                 8                    120.00                        0.0000              0.000      80.000
+                 9                    128.00                        0.0000              0.000      80.000
+                10                    136.00                        0.0000              0.000      80.000
+                11                    148.57                        0.0000             11.429      80.000
+                12                    148.57                        0.0000             11.429      68.571
+                13                    148.57                        0.0000             11.429      57.143
+                14                    148.57                        0.0000             11.429      45.714
+                15                    148.57                        0.0000             11.429      34.286
+                16                    148.57                        0.0000             11.429      22.857
+                17                    148.57                        0.0000             11.429      11.429
+                18                     80.00                        0.0000              0.000       0.000
+                19                     52.80                        0.0000              0.000       0.000
+                20                     52.80                        0.0000              0.000       0.000
+                21                     52.80                        0.0000              0.000       0.000
+                22                     52.80                        0.0000              0.000       0.000
+                23                     52.80                        0.0000              0.000       0.000
+                24                     52.80                        4.8889              0.000       0.000
+
+
+                                                      peak_charge
+
+                                                           148.57
+

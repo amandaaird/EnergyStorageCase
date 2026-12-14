@@ -1,0 +1,1 @@
+{"bundle":"t001_storage_unit_adjustable","source_file":"Case1_StorageUnitAdjustable.sas","source_blob_sha":"7b2187d719a47e5c3a25f460b1e43c421b759799","source_commit":"614b49d307cc6a9a3e3b17990a08ad96c6428b1d","notes":"PROC OPTMODEL LP unchanged; PROC IMPORT of energy.xlsx replaced by a datalines step with the same 24 rows; local-path PROC EXPORT omitted."}
